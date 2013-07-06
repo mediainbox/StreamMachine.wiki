@@ -1,0 +1,1 @@
+![StreamMachine Audio Flow](https://raw.github.com/wiki/StreamMachine/StreamMachine/images/audio_flow.png)
