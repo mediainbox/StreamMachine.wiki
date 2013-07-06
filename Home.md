@@ -1,3 +1,7 @@
+
+## Operation
+
+* [[Modes]]
 * [[Configuration Settings]]
 * [[Outputs]]
 * [[Logging]]
