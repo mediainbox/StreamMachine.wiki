@@ -1,2 +1,3 @@
-
 * [[Configuration Settings]]
+* [[Outputs]]
+* [[Logging]]
