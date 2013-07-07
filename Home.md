@@ -1,3 +1,7 @@
+## Installation
+
+* [[Installation for Ubuntu]]
+
 ## Operation
 
 * [[Modes]]
