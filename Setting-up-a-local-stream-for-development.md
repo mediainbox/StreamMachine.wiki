@@ -19,7 +19,7 @@ Config | Description
 **access** | Set to `shout`, which tells VLC to forward the stream to an "Icecast" server (which is actually the StreamMachine server, pretending to be Icecast). See here for more info: https://github.com/videolan/vlc/blob/master/modules/access_output/shout.c
 
 ##### Example commands:
-* Stream a local Mp3 file:
+* Stream a local mp3 file:
 
 ```text
 vlc --repeat airtalk_episode.mp3 --sout \
