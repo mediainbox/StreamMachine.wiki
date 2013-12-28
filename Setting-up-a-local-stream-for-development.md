@@ -21,14 +21,14 @@ Config | Description
 ##### Example commands:
 * Stream a local file:
 
-```bash
+```text
 vlc --repeat airtalk_episode.mp3 --sout \
 '#standard{mux=dummy,dst=source:password@0.0.0.0:8002/streamname,access=shout}'
 ```
 
 * You can also connect to a remote live stream:
 
-```bash
+```text
 vlc http://live.scpr.org/kpcclive --sout \
 '#standard{mux=dummy,dst=source:password@0.0.0.0:8002/streamname,access=shout}'
 ```
