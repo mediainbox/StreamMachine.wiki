@@ -31,11 +31,31 @@ curl -F 'key=test' http://a.b.c.d:port/api/streams
 
 * PUT `/api/streams/<stream_name>/config`
 
-Example: 
+Examples: 
 
 * to update the `test` stream password: 
+
 ```bash
 $ curl -H 'Content-Type: application/json' -H 'Accept: application/json' -X PUT -d '{"source_password":"testing_a_new_password"}' http://a.b.c.d:port/api/streams/test1/config
+```
+* to give a full JSON file (ie. `config/test_stream.json`) to configure a stream: 
+
+```bash
+$ curl -H "Content-Type: application/json" -H 'Accept: application/json' -X PUT --data @config/test_stream.json http://a.b.c.d:port/api/streams/test/config 
+```
+
+In this case the `config/test_stream.json` file would look like this: 
+
+```json
+{
+  "key": "test",
+  "root_route": true,
+  "format": "mp3",
+  "seconds": 3600,
+  "metaTitle": "Testing",
+  "host": "localhost",
+  "source_password": "testing"
+}
 ```
 
 ## DELETEs
