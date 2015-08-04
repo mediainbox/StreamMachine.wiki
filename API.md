@@ -15,9 +15,17 @@ All routes are handled in [api.coffee](https://github.com/StreamMachine/StreamMa
 
 ## POSTs
 
+* POST `/api/streams` creates a new stream
 * POST `/api/streams/<stream_name>/metadata`
 * POST `/api/streams/<stream_name>/promote` 
 * POST `/api/streams/<stream_name>/drop`
+
+Examples: 
+
+* to create a new stream, you need a at least a `key` and an `id`:  
+```bash
+curl -F 'key=test, id=test' http://a.b.c.d:port/api/streams
+```
 
 ## PUTs
 
