@@ -195,6 +195,8 @@ Instead of relying on JSON configuration files, StreamMachine can store and mana
 
 You can use a dedicated host for Redis or not, use [Redis replication](http://redis.io/topics/replication) or anything you might think is relevant for your use case.
 
+TODO: Better hints at how an initial configuration can be made with a Redis backed.
+
 ### Install Redis
 
 We'll here cover a simple PPA installation for Redis.
