@@ -90,3 +90,108 @@ Note that navigating over to http://a.b.c.d:8001/index.html should display "OK" 
 ## Getting started in Master/Slave mode
 
 ## Using Redis to store configuration
+
+Instead of relying on JSON configuration files, StreamMachine can store and manage its configuration on [Redis](http://redis.io). This removes the dependency on JSON files, offers live configuration updating, redundancy, and overall a better experience. 
+
+You can use a dedicated host for Redis or not, use [Redis replication](http://redis.io/topics/replication) or anything you might think is relevant for your use case.
+
+### Install Redis
+
+We'll here cover a simple PPA installation for Redis.
+
+* Install a required software dependency if not available: 
+
+```bash
+sudo apt-get install -y software-properties-common
+```
+
+* Add the PPA for Redis: 
+
+```bash
+sudo add-apt-repository ppa:chris-lea/redis-server
+```
+
+* Install Redis: 
+
+```bash
+sudo apt-get install -y redis-server
+```
+
+* Configure Redis to listen on all interfaces (optional):
+
+```bash
+sudo sed -i -e 's/bind 127.0.0.1/# bind 127.0.0.1/' /etc/redis/redis.conf
+sudo service redis-server restart
+```
+
+Verify Redis is answering (add `-h a.b.d.e` for remote check): 
+
+```bash
+$ redis-cli ping
+PONG
+```
+
+## Use Redis backend with StreamMachine
+
+In this case, no stream configuration is explicitly needed to start.
+
+* An example configuration file can be: 
+
+```json
+{
+  "port": 8001,
+  "source_port": 8002,
+  "log": {
+    "stdout": true
+  },
+  "redis": {
+    "server": "redis://a.b.c.d:6379"
+  }
+}
+```
+
+* Start your StreamMachine instance:
+
+```bash
+./streammachine-cmd --config /vagrant/config/standalone-redis.json
+```
+
+It shouldn't find any configuration available on Redis or anywhere.
+
+* Create a new stream named `my_new_stream` using the API (there might be a better way but that's how I did it)
+
+```bash
+curl -F 'key=my_new_stream' http://a.b.c.d:8001/api/streams
+```
+
+* You can check there's a initial basic configuration by requesting the API:
+
+```bash
+curl  http://a.b.c.d:8001/api/streams/my_new_stream/config
+```
+
+* Create a JSON file containing the initial configuration for your stream (ie.: `my_new_stream.json`): 
+
+```json
+{
+  "key": "my_new_stream",
+  "root_route": true,
+  "format": "mp3",
+  "seconds": 3600,
+  "metaTitle": "Testing",
+  "host": "localhost",
+  "source_password": "testing"
+}
+```
+
+* Send the configuration to Redis: 
+
+```bash
+$ curl -H "Content-Type: application/json" -H 'Accept: application/json' -X PUT --data @config/my_new_stream.json http://a.b.c.d:8001/api/streams/my_new_stream/config
+```
+
+Note: you could as well have updated each entry manually, but it's a bit longer.
+
+You should now be able to stream to your master StreamMachine host with the proper credentials and information.
+
+Now, configuration will survive crashes and other daily casualties.
