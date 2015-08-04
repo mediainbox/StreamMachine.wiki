@@ -22,7 +22,7 @@ All routes are handled in [api.coffee](https://github.com/StreamMachine/StreamMa
 
 Examples: 
 
-* to create a new stream, you need a at least a `key` and an `id`:  
+* to create a new stream, you need a at least a `key`:  
 ```bash
 curl -F 'key=test' http://a.b.c.d:port/api/streams
 ```
@@ -34,4 +34,13 @@ curl -F 'key=test' http://a.b.c.d:port/api/streams
 ## DELETEs
 
 * DELETE `/api/streams/<stream_name>`
+
+Examples: 
+
+* to delete the `test` stream:
+
+```bash
+$ curl -X "DELETE" http://a.b.c.d:port/api/streams/test
+"OK"
+```
 
