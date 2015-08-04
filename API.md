@@ -31,6 +31,13 @@ curl -F 'key=test' http://a.b.c.d:port/api/streams
 
 * PUT `/api/streams/<stream_name>/config`
 
+Example: 
+
+* to update the `test` stream password: 
+```bash
+$ curl -H 'Content-Type: application/json' -H 'Accept: application/json' -X PUT -d '{"source_password":"testing_a_new_password"}' http://a.b.c.d:port/api/streams/test1/config
+```
+
 ## DELETEs
 
 * DELETE `/api/streams/<stream_name>`
