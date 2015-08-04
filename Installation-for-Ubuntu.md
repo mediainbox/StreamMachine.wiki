@@ -97,9 +97,12 @@ Note that navigating over to http://a.b.c.d:8001/index.html should display "OK" 
 
 ## Getting started in Master/Slave mode
 
-The master is where your audio source sends the broadcast to, and the API.
+The master does 3 things:
+* it is the entry point for the audio source (Nicecast, Airtime, whatever you're using)
+* it serves and operates the API
+* sends master stream to the slave 
 
-The slave is where clients listen to the stream.
+The slave is where clients connect to listen to the stream.
 
 ### StreamMachine Master
 
