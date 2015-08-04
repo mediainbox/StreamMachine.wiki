@@ -9,6 +9,7 @@
 * [[Running via Lifeguard]]
 * [[Outputs]]
 * [[Logging]]
+* [[API]]
 
 ## Internals
 
