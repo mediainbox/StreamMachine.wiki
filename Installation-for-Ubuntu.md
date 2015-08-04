@@ -9,7 +9,7 @@ StreamMachine is built using Node.js and has 3 possible running modes:
 
 Both standalone and master/slave modes can be run with or without Redis to store the configuration.
 
-## Getting started in standalone mode
+## Setting up a common StreamMachine environment
 
 Start with a fully updated environment: 
 
@@ -44,6 +44,14 @@ Install the dependencies:
 cd /srv/StreamMachine
 npm install
 ```
+
+Create a folder to store the logs. If you want to use a dedicated user, `chown` the folder appropriately.
+
+```bash
+mkdir /var/log/streammachine
+```
+
+## Getting started in standalone mode
 
 Here's a simple configuration file for a standalone mode (adapt ports, names and credentials as required):
 
@@ -80,7 +88,7 @@ Now launch manually StreamMachine with the above configuration file:
 ./streammachine-cmd --config ./config/standalone.json
 ```
 
-You can now broadcast into the server's IP on port 8002 with corresponding credentials, and listen on port 8001 with your player: 
+You can now broadcast to the server's IP on port 8002 with corresponding credentials, and listen on port 8001 with your player: 
 * http://a.b.c.d:8001/test for icecast
 * http://a.b.c.d.:8001/test.m3u8 for HLS
 * A playlist is available at http://a.b.c.d:8001/test.pls
@@ -88,6 +96,95 @@ You can now broadcast into the server's IP on port 8002 with corresponding crede
 Note that navigating over to http://a.b.c.d:8001/index.html should display "OK" if everything goes well.
 
 ## Getting started in Master/Slave mode
+
+The master is where your audio source sends the broadcast to, and the API.
+
+The slave is where clients listen to the stream.
+
+### StreamMachine Master
+
+Here's a working configuration file for a master (`master.json`):
+
+```json
+{
+  "mode": "master",
+  "source_port": 8002,
+  "master": {
+    "port": 8020,
+    "password": "super_secure_password"
+  },
+  "log": {
+    "stdout": true,
+    "json": {
+      "file": "/var/log/streammachine/streammachine.log",
+      "level": "info"
+    }
+  },
+  "streams": {
+    "test": {
+      "key": "test",
+      "root_route": true,
+      "format": "mp3",
+      "seconds": 3600,
+      "metaTitle": "Testing",
+      "host": "localhost",
+      "source_password": "testing"
+    }
+  }
+}
+```
+
+This will activate the `master` mode, listen on port `8020` for slaves with a defined password and create a test stream. Feel free to use whatever configuration is best for you.
+
+Now launch manually a StreamMachine master with the above configuration file: 
+
+```bash
+cd /srv/StreamMachine
+./streammachine-cmd --config ./config/master.json
+```
+
+If all goes well you can request some information from the API: 
+
+```bash
+curl http://a.b.c.d:8020/api/config
+```
+
+### StreamMachine Slave
+
+Note your StreamMachine master IP address, port and password and fill them in the configuration below.
+
+Here's a working slave configuration file:
+
+```json
+{
+  "mode": "slave",
+  "slave": {
+    "master": "ws://a.b.c.d:8020?password=super_secure_password"
+  },
+  "cluster": 1,
+  "port": 8017,
+  "log": {
+    "stdout": true,
+    "json": {
+      "file": "/var/log/streammachine/streammachine.log",
+      "level": "info"
+    }
+  }
+}
+```
+
+This will launch a StreamMaster instance in `slave` mode, point to its master, listen to port 8017 and log. Feel free to adapt.
+
+Note that the `cluster` configuration number matches the amount of workers you need, and the number shouldn't exceed the amount of CPU cores available. 
+
+Now launch manually a StreamMachine slave with the above configuration file: 
+
+```bash
+cd /srv/StreamMachine
+./streammachine-cmd --config ./config/slave.json
+```
+
+You should now be able to listen to a stream at http://a.b.c.d:8017/<stream_name> 
 
 ## Using Redis to store configuration
 
