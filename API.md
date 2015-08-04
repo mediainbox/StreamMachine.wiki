@@ -24,7 +24,7 @@ Examples:
 
 * to create a new stream, you need a at least a `key` and an `id`:  
 ```bash
-curl -F 'key=test, id=test' http://a.b.c.d:port/api/streams
+curl -F 'key=test' http://a.b.c.d:port/api/streams
 ```
 
 ## PUTs
