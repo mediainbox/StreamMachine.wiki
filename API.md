@@ -27,6 +27,11 @@ Examples:
 curl -F 'key=test' http://a.b.c.d:port/api/streams
 ```
 
+* to create a new user: 
+```bash
+curl --data "user=johndoe&password=super_secure" http://a.b.c.d:port/api/users
+```
+
 ## PUTs
 
 * PUT `/api/streams/<stream_name>/config`
@@ -70,4 +75,12 @@ Examples:
 $ curl -X "DELETE" http://a.b.c.d:port/api/streams/test
 "OK"
 ```
+
+* or an user: 
+
+```bash
+$ curl -X "DELETE" http://a.b.c.d:port/api/users/johndoe
+```
+
+
 
