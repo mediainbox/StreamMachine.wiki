@@ -6,7 +6,7 @@ StreamMachine extended lifeguard to add `--handoff` mode, which acts as a proxy 
 
 Use npm to install lifeguard system-wide:
 
-    sudo npm install -g git://github.com/StreamMachine/lifeguard.git
+    sudo npm install -g lifeguard
 
 A `lifeguard` command will be installed in either /usr/bin or /usr/local/bin (depending on how Node.js is installed).
 
@@ -14,9 +14,9 @@ A `lifeguard` command will be installed in either /usr/bin or /usr/local/bin (de
 
 In a deployment setup, you would want to start lifeguard / StreamMachine via a system task such as Upstart.
 
-For testing, you can start StreamMachine via a command like:
+For testing, you can start StreamMachine via a command like (assuming you have StreamMachine installed globally):
 
-    lifeguard --cmd "node /Users/foo/StreamMachine/index.js --config=/Users/foo/StreamMachine/config/standalone.js" --title "StreamMachine"
+    lifeguard --cmd "/usr/bin/env streammachine --config=/Users/foo/StreamMachine/config/standalone.js" --title "StreamMachine"
 
 You could then trigger a handoff restart by sending the lifeguard process a USR2 signal:
 
@@ -24,6 +24,6 @@ You could then trigger a handoff restart by sending the lifeguard process a USR2
 
 You can also use the `--dir` flag to tell lifeguard to watch for changes to a `tmp/restart.txt` file in a given directory (to support restarts on Capistrano-style deployments):
 
-    lifeguard --cmd "node /home/StreamMachine/current/index.js --config=/home/StreamMachine/current/config/standalone.js" --dir /home/StreamMachine/current --title "StreamMachine"
+    lifeguard --cmd "/usr/bin/env streammachine --config=/home/StreamMachine/current/config/standalone.js" --dir /home/StreamMachine/current --title "StreamMachine"
 
 Lifeguard would then watch for the creation of and changes to `/home/StreamMachine/current/tmp/restart.txt`. It would trigger a restart when the file is touched.
