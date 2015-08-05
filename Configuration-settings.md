@@ -37,7 +37,8 @@ Tells the slave mode instance where to find its master.
 
 Configure a [Redis](http://redis.io/) server to use for persisting configuration changes.
 
-* __server:__ URI for the Redis server.
+* __server:__ URI for the Redis server (eg `redis://localhost:6379). Can also have a database number at the end, such as `redis://localhost:6379/1`.
+* __key:__ (Optional) Key prefix. Defaults to `StreamMachine`
 
 ## log
 
@@ -71,15 +72,6 @@ Logs request stats to a W3C-format log file that can be read by analytics packag
 
 Should use the `request` logger level.
 
-### cube
-
-Log listened minutes to the [Cube](http://square.github.io/cube/) time series database.  Each minute of listening is recorded into the database, along with some client information from the request headers.
-
-* __server:__ URI for the Cube server's collector
-* __event:__ Event key to use for listened minutes
-
-Hardcoded to listen to the `minute` logger level.
-
 ## alerts
 
 * Modes: Master, Standalone, Slave
@@ -93,3 +85,65 @@ Sets up the server to use email to send alert notices.  Uses [Nodemailer](https:
 * __mailer_type:__ Nodemailer transport to use for email. Supported options include __SMTP__, __SES__ (Amazon's Simple Email Service) and __sendmail__ (for a locally-configured Sendmail binary).
 * __mailer_options:__ Options to pass to the transport. Defined by Nodemailer.
 * __email_options:__ Options to merge into the generated email.  Should include __from__ and __to__.
+
+### pagerduty
+
+Sends alerts to [Pagerduty](https://www.pagerduty.com).
+
+* __serviceKey:__ Pagerduty service key.
+
+## analytics
+
+* Modes: Master, Standalone
+
+Configure StreamMachine's analytics support, which stores data in Elasticsearch.
+
+* __es_uri:__ Elasticsearch URI. If the URI includes a path (eg `http://localhost:9200/sm-prod`), the path component will be used to prefix the index names. Otherwise, `streammachine` will be used as a default.
+* __finalize_secs:__ After how many seconds of inactivity should a session be considered complete and written to the sessions table? 
+
+## hls
+
+* Modes: Master (segment_duration), Standalone, Slave (limit_full_index)
+
+Configure HTTP Live Streaming support.
+
+* __segment_duration:__ What duration (in seconds) should be targeted for HLS segments? Defaults to 10.
+* __limit_full_index:__ Regular expression that should be used to determine whether a full rewind index should be given to a user agent. Undefined by default, which turns the feature off.
+
+## chunk_duration
+
+* Modes: Master, Standalone
+
+What duration (in seconds) should be targeted for StreamMachine's internal audio chunking? Defaults to two seconds. 
+
+## behind_proxy
+
+* Modes: Standalone, Slave
+
+Should StreamMachine look at the `X-Forwarded-For` header to get connection IP addresses, rather than the actual connecting IP? Defaults to false.
+
+## cluster
+
+* Modes: Standalone, Slave
+
+How many slave worker processes should StreamMachine spawn? Defaults to 2. Should typically not be set higher than the number of CPU cores available.
+
+## ua_skip
+
+* Modes: Standalone, Slave
+
+Regular expression that can be used to ban certain user agents from connecting to streams. Defaults to undefined, which turns off the feature.
+
+## handoff_type
+
+* Modes: Master, Standalone, Slave
+
+Valid options are `external` (default) and `internal`. If `internal`, StreamMachine will attempt to spawn its own replacement processes on a `SIGUSR2`. Running with internal handoffs may complicate process management.
+
+## admin
+
+* Modes: Master, Standalone
+
+Configuration options for the master API.
+
+* __require_auth:__ Boolean (default `false`) that governs whether StreamMachine requires authenticated access to the admin API.
