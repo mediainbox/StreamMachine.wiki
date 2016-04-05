@@ -71,3 +71,6 @@ find /path/to/mp3/folder -name "*.mp3" > ~/playlist.m3u
 ```
 liquidsoap \'output.icecast(%mp3, host="localhost", port=8002, mount="test", password="testing", mksafe(playlist("~/playlist.m3u")))
 ```
+
+
+**Your stream should now be audible at the configured port/stream path.**
