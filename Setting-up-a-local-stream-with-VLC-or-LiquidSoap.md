@@ -69,7 +69,7 @@ find /path/to/mp3/folder -name "*.mp3" > ~/playlist.m3u
 2. The command you're looking for is
 
 ```
-liquidsoap \'output.icecast(%mp3, host="localhost", port=8002, mount="test", password="testing", mksafe(playlist("~/playlist.m3u")))
+liquidsoap 'output.icecast(%mp3, host="localhost", port=8002, password="google777", mount="radio", mksafe(playlist("playlist.m3u")))'
 ```
 
 
