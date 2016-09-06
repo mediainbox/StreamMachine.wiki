@@ -1,6 +1,6 @@
 # Installation Instructions for Ubuntu
 
-The following instructions are for Ubuntu 14.04 LTS.
+The following instructions are for Ubuntu 16.04 LTS.
 
 StreamMachine is built using Node.js and has 3 possible running modes: 
 * standalone
@@ -18,17 +18,18 @@ apt-get update
 apt-get upgrade
 ```
 
-We'll need Node.js, npm, git and the legacy `node` command: 
+We'll need Node.js, npm, git command: 
 
 ```bash
-apt-get install nodejs npm git nodejs-legacy
+curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
+sudo apt-get install -y nodejs git
 ```
 
 Let's now deploy the current StreamMachine `master` branch from git under `/srv`: 
 
 ```bash
 cd /srv
-git clone https://github.com/StreamMachine/StreamMachine.git
+git clone https://github.com/mediainbox/StreamMachine.git
 ```
 
 Make sure you're running the `master` branch: 
@@ -48,7 +49,7 @@ npm install
 Create a folder to store the logs. If you want to use a dedicated user, `chown` the folder appropriately.
 
 ```bash
-mkdir /var/log/streammachine
+mkdir -p /var/log/streammachine
 ```
 
 ## Getting started in standalone mode
@@ -197,42 +198,6 @@ You can use a dedicated host for Redis or not, use [Redis replication](http://re
 
 TODO: Better hints at how an initial configuration can be made with a Redis backed.
 
-### Install Redis
-
-We'll here cover a simple PPA installation for Redis.
-
-* Install a required software dependency if not available: 
-
-```bash
-sudo apt-get install -y software-properties-common
-```
-
-* Add the PPA for Redis: 
-
-```bash
-sudo add-apt-repository ppa:chris-lea/redis-server
-```
-
-* Install Redis: 
-
-```bash
-sudo apt-get install -y redis-server
-```
-
-* Configure Redis to listen on all interfaces (optional):
-
-```bash
-sudo sed -i -e 's/bind 127.0.0.1/# bind 127.0.0.1/' /etc/redis/redis.conf
-sudo service redis-server restart
-```
-
-Verify Redis is answering (add `-h a.b.d.e` for remote check): 
-
-```bash
-$ redis-cli ping
-PONG
-```
-
 ## Use Redis backend with StreamMachine
 
 In this case, no stream configuration is explicitly needed to start.
@@ -255,7 +220,7 @@ In this case, no stream configuration is explicitly needed to start.
 * Start your StreamMachine instance:
 
 ```bash
-./streammachine-cmd --config /vagrant/config/standalone-redis.json
+./streammachine-cmd --config /srv/config/standalone-redis.json
 ```
 
 It shouldn't find any configuration available on Redis or anywhere.
