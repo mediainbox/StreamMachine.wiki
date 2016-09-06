@@ -17,14 +17,14 @@ Start with a fully updated environment:
 apt-get update
 apt-get upgrade
 apt-get install -y aptitude
-aptitude install -y build-essential
+aptitude install -y build-essential git
 ```
 
 We'll need Node.js, npm, git command: 
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
-sudo aptitude install -y nodejs git
+sudo aptitude install -y nodejs
 ```
 
 Let's now deploy the current StreamMachine `master` branch from git under `/srv`: 
